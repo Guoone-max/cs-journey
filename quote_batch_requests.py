@@ -1,0 +1,16 @@
+import requests
+
+url = "https://v1.hitokoto.cn/"
+headers = {"User-Agent": "Mozilla/5.0"}
+
+with open("quotes.txt", "a", encoding="utf-8") as f:
+    for i in range(5):
+        try:
+            r = requests.get(url, headers=headers, timeout=10)
+            r.raise_for_status()
+            data = r.json()
+            line = data["hitokoto"] + " —— " + data["from"]
+            print(i + 1, line)
+            f.write(line + "\n")
+        except Exception as e:
+            print("第", i + 1, "次失败:", e)

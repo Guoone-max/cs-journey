@@ -9,7 +9,11 @@ for i in range(5):
         r = requests.get(url, headers=headers, timeout=10)
         r.raise_for_status()
         data = r.json()
-        line = data["hitokoto"] + " —— " + data["from"]
+        if "from" in data:
+            source = data["from"]
+        else:
+            source = "未知"
+        line = data["hitokoto"] + " —— " + source
         print(i + 1, line)
         if line not in lines:
             lines.append(line)
